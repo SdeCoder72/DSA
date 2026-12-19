@@ -1,5 +1,5 @@
 // Approach - 01 (Recursion memoization)
-// Time complexity - O(n^k)
+// Time complexity - O(n)
 // Space complexity - O(n)
 
 class Solution {
@@ -25,7 +25,7 @@ class Solution {
 }
 
 // Approach - 02 (Bottom up)
-// Time complexity - O(n^k)
+// Time complexity - O(n)
 // Space complexity - O(n)
 
 class Solution {
@@ -44,5 +44,23 @@ class Solution {
             }
         }
         return t[n-1];
+    }
+}
+
+// Approach - 03 (optimal)
+// Time complexity - O(n)
+// Space complexity - O(1)
+class Solution {
+    public boolean canJump(int[] nums) {
+        int n = nums.length;
+        int maxReachable = 0;
+
+        for(int i = 0; i<n; i++) {
+            if(i > maxReachable) return false;
+            maxReachable = Math.max(maxReachable, i+nums[i]);
+
+        }
+        return true;
+        
     }
 }
