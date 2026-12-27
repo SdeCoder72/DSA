@@ -1,6 +1,6 @@
 // BFS 
-// Time complexity - O(n)
-// Space complexity - O(n)
+// Time complexity - O(V+E). // V = n
+// Space complexity - O(V)
 class Solution {
     private int[][] directions = {
         {-1, -1}, {-1, 0}, {-1, 1}, {0, -1}, {0, 1}, {1, -1}, {1, 0}, {1, 1}
