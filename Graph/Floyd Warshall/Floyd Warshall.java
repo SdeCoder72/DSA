@@ -1,0 +1,19 @@
+// Time complexity - O(n³)
+// Space complexity - O(1)
+
+class Solution {
+    public void floydWarshall(int[][] dist) {
+        // Code here
+        int n = dist.length;
+        int inf = 100000000;
+        
+        for(int via = 0; via < n; via++) {
+            for(int i = 0; i<n; i++) {
+                for(int j = 0; j<n; j++) {
+                    if(dist[i][via] == inf || dist[via][j] == inf) continue;
+                    dist[i][j] = Math.min(dist[i][j], dist[i][via] + dist[via][j]);
+                }
+            }
+        }
+    }
+}
